@@ -228,11 +228,11 @@ int main()
     Game game(4);
     while (!WindowShouldClose()) { 
         BeginDrawing(); {
-            game.roll_dice();
             ClearBackground(WHITE);
+            draw_lines();
+            game.roll_dice();
             game.draw_players();
             draw_grid();
-            draw_lines();
             draw_dice({g_width / 2 - g_grid_size / 2, g_height / 2 - g_grid_size / 2}, game.get_dice_value(), 0.75f * g_grid_size, colors[game.get_current_turn()]);
             DrawText(TextFormat("%d's turn", game.get_current_turn() + 1), 0, 0, 15.0f, BLACK);
             if (game.has_done()) return 0;
