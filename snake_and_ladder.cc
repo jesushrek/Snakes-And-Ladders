@@ -34,7 +34,7 @@ struct Piece {
     int steps {-1};
     bool has_finished { false };
 
-    void move(int dice_roll) 
+    void move(int dice_roll, Piece *pieces) 
     { 
         if (steps == -1 && dice_roll == 6) { 
             steps = 1;
@@ -63,6 +63,14 @@ struct Piece {
                     break;
                 }
             }
+        }
+
+        for (int i = 0; i < 4; ++i) { 
+            if (pieces[i].id == id) continue; // don't kick yourself out :D
+            if (pieces[i].has_finished) continue;
+
+            if (pieces[i].steps == steps)
+                pieces[i].steps = -1;
         }
     }
 };
@@ -206,7 +214,7 @@ class Game {
         { 
             if (IsKeyPressed(KEY_SPACE)) {
                 m_dice_value = GetRandomValue(1, 6);
-                m_player[m_current_turn].move(m_dice_value);
+                m_player[m_current_turn].move(m_dice_value, m_player);
 
                 if (m_dice_value != 6) { 
                     advanceTurn();
@@ -216,9 +224,11 @@ class Game {
 
         void advanceTurn() 
         { 
+            int safety_fall { 4 };
             do { 
                 m_current_turn = (m_current_turn + 1) % 4; 
-            } while(m_player[m_current_turn].has_finished);
+                --safety_fall;
+            } while(m_player[m_current_turn].has_finished && safety_fall > 0);
         }
 };
 
