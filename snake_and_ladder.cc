@@ -84,8 +84,8 @@ void draw_piece(const Piece& pnt)
     DrawCircle(head.x, head.y, 5.0f, colors[pnt.id]);
     Vector2 leg_left { head.x - g_grid_size * 0.25f, head.y + (g_grid_size * 0.45f) }; 
     Vector2 leg_right { head.x + g_grid_size * 0.25f, head.y + (g_grid_size * 0.45f) }; 
-    DrawTriangle(head, leg_left, leg_right, colors[pnt.id]);
 
+    DrawTriangle(head, leg_left, leg_right, colors[pnt.id]);
     DrawTriangleLines(head, leg_left, leg_right, BLACK);
     DrawCircleLines(head.x, head.y, 5.0f, BLACK);
 }
@@ -124,9 +124,7 @@ void draw_grid()
     for (int i = 0; i < 10; ++i) { 
         int y { i * g_grid_size };
         DrawLine(0, y, g_width * g_grid_size, y, BLACK);
-    }
 
-    for (int i = 0; i < 10; ++i) { 
         int x { i * g_grid_size };
         DrawLine(x, 0, x, g_height * g_grid_size, BLACK);
     }
@@ -235,18 +233,18 @@ class Game {
 int main() 
 { 
     InitWindow(g_width, g_height, "Snake and ladders");
-    Game game(4);
+    Game game(2);
     while (!WindowShouldClose()) { 
         BeginDrawing(); {
             ClearBackground(WHITE);
             draw_lines();
-            game.roll_dice();
             game.draw_players();
             draw_grid();
             draw_dice({g_width / 2 - g_grid_size / 2, g_height / 2 - g_grid_size / 2}, game.get_dice_value(), 0.75f * g_grid_size, colors[game.get_current_turn()]);
             DrawText(TextFormat("%d's turn", game.get_current_turn() + 1), 0, 0, 15.0f, BLACK);
             if (game.has_done()) return 0;
         } EndDrawing();
+        game.roll_dice();
     }
     return 0;
 }
